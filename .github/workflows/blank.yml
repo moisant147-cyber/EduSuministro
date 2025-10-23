@@ -1,0 +1,57 @@
+const express = require('express');
+const cors = require('cors');
+const { listarInventario, actualizarInventario } = require('./inventario');
+const { crearPedido, listarPedidos } = require('./pedidos');
+const { generarFactura } = require('./facturacion');
+const { crearEnvio, listarEnvios } = require('./envios');
+const { generarReporteDiario } = require('./reportes');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// Inventario
+app.get('/api/inventario', (req, res) => {
+  res.json(listarInventario());
+});
+app.post('/api/inventario', (req, res) => {
+  const { id, cantidad } = req.body;
+  res.json(actualizarInventario(id, cantidad));
+});
+
+// Pedidos
+app.get('/api/pedidos', (req, res) => {
+  res.json(listarPedidos());
+});
+app.post('/api/pedidos', (req, res) => {
+  const { cliente, productos } = req.body;
+  res.json(crearPedido(cliente, productos));
+});
+
+// Facturación
+app.post('/api/factura', (req, res) => {
+  const pedido = req.body;
+  res.json(generarFactura(pedido));
+});
+
+// Envios
+app.get('/api/envios', (req, res) => {
+  res.json(listarEnvios());
+});
+app.post('/api/envios', (req, res) => {
+  const { pedidoId, direccion } = req.body;
+  res.json(crearEnvio(pedidoId, direccion));
+});
+
+// Reporte diario
+app.get('/api/reporte', (req, res) => {
+  res.json(generarReporteDiario());
+});
+
+// Puerto
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`Servidor backend escuchando en puerto ${PORT}`);
+});
+});ions to build,
+          echo test, and deploy your project.
